@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dale Lemke — Senior Quality Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --border: #e0e0e0;
+    --border-accent: #d0d0d0;
+    --text-primary: #111111;
+    --text-secondary: #3a3a3a;
+    --text-muted: #888888;
+    --accent: #b5872a;
+    --accent-dim: #9a7324;
+    --accent-glow: rgba(181, 135, 42, 0.1);
+    --danger: #b5422e;
+    --steel: #6b7a8d;
+    --concrete: #f7f7f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise Overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Grid Lines Background ── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Scroll Progress ── */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--danger));
+    box-shadow: 0 1px 4px rgba(181,135,42,0.3);
+    z-index: 10001;
+    transition: width 0.1s linear;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+  }
+
+  nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--accent);
+  }
+
+  nav .logo span { color: var(--text-muted); }
+
+  nav .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  nav .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  nav .nav-links a:hover { color: var(--accent); }
+  nav .nav-links a:hover::after { width: 100%; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero .status-line {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeSlideIn 0.8s ease both;
+  }
+
+  .hero .status-line .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    color: var(--text-primary);
+    animation: fadeSlideIn 0.8s 0.15s ease both;
+  }
+
+  .hero h1 .last-name {
+    display: block;
+    -webkit-text-stroke: 2px var(--text-primary);
+    color: transparent;
+    letter-spacing: 6px;
+    opacity: 0.85;
+  }
+
+  .hero .title-bar {
+    margin-top: 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    animation: fadeSlideIn 0.8s 0.3s ease both;
+  }
+
+  .hero .title-bar h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .hero .contact-strip {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero .contact-strip a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .hero .contact-strip a:hover { color: var(--accent); }
+
+  .hero .big-number {
+    position: absolute;
+    right: -40px;
+    bottom: -60px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 300px);
+    color: rgba(0,0,0,0.03);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero .stats-row {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    animation: fadeSlideIn 0.8s 0.45s ease both;
+  }
+
+  .hero .stat {
+    background: var(--bg-primary);
+    padding: 24px;
+    text-align: center;
+  }
+
+  .hero .stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .hero .stat .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Sections ── */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 100px 40px;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+
+  .section-header .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .section-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* ── Achievements ── */
+  #achievements {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .achievement-card {
+    background: var(--bg-primary);
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.4s;
+  }
+
+  .achievement-card:hover {
+    background: var(--concrete);
+  }
+
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.4s;
+  }
+
+  .achievement-card:hover::before { height: 100%; }
+
+  .achievement-card .metric {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .achievement-card .desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ── Experience Timeline ── */
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 48px;
+    padding-bottom: 64px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: var(--bg-primary);
+    border: 2px solid var(--accent);
+    z-index: 2;
+  }
+
+  .timeline-item.current::before {
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(181,135,42,0.3);
+  }
+
+  .timeline-dates {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-dim);
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .timeline-role {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .timeline-location {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .timeline-details {
+    display: grid;
+    gap: 8px;
+  }
+
+  .timeline-detail {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-detail::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .acquisition-note {
+    margin-top: 32px;
+    padding: 20px 24px;
+    border: 1px dashed var(--border-accent);
+    background: rgba(181, 135, 42, 0.05);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── Skills ── */
+  #skills {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-group {
+    background: var(--bg-primary);
+    padding: 32px;
+  }
+
+  .skill-group-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    padding: 6px 14px;
+    background: var(--concrete);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  /* ── Certifications ── */
+  .certs-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .cert-card {
+    background: var(--bg-card);
+    padding: 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.3s;
+  }
+
+  .cert-card:hover { background: var(--concrete); }
+
+  .cert-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cert-info .cert-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+  }
+
+  .cert-info .cert-year {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  footer .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: var(--text-muted);
+  }
+
+  footer .footer-tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  footer .footer-links {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  footer .footer-links a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+
+  footer .footer-links a:hover { color: var(--accent); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    nav .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero h1 { letter-spacing: 0; }
+    .hero .title-bar { flex-direction: column; align-items: flex-start; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .timeline-item { padding-left: 32px; }
+    .section-header .section-num { font-size: 36px; }
+  }
+
+  /* ── Scroll Animations ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">DL<span>_</span></div>
+    <ul class="nav-links">
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="status-line"><span class="dot"></span> Available for Opportunities</div>
+    <h1>
+      DALE
+      <span class="last-name">LEMKE</span>
+    </h1>
+    <div class="title-bar">
+      <h2>Senior Quality Leader &amp; Automation Architect</h2>
+      <div class="contact-strip">
+        <a href="mailto:dlemke@live.com">dlemke@live.com</a>
+        <a href="tel:+12628380437">(262) 838-0437</a>
+        <a>Germantown, WI</a>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="num">20+</div>
+        <div class="label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="num">40%</div>
+        <div class="label">Defect Reduction</div>
+      </div>
+      <div class="stat">
+        <div class="num">35%</div>
+        <div class="label">Regression Savings</div>
+      </div>
+      <div class="stat">
+        <div class="num">20+</div>
+        <div class="label">Engineers Led</div>
+      </div>
+    </div>
+  </div>
+  <div class="big-number">20+</div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Notable Achievements</h2>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="metric">40%</div>
+        <div class="desc">Defect reduction across programs, projects, and teams through quality process improvements</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="metric">35%</div>
+        <div class="desc">Reduction in regression testing efforts via strategic test automation implementation</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="metric">20+</div>
+        <div class="desc">Engineers and testers led in healthcare technology environments</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="metric">BDD</div>
+        <div class="desc">Enterprise Quality Automation frameworks utilizing C#, JavaScript, and Selenium with Behavior-Driven Development standards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Professional Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <!-- Generac -->
+      <div class="timeline-item current reveal">
+        <div class="timeline-dates">September 2025 — Present</div>
+        <div class="timeline-company">Generac Power Systems</div>
+        <div class="timeline-role">Logistics Team Lead</div>
+        <div class="timeline-location">Richfield, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Manage Outbound quality and logistics operations</div>
+          <div class="timeline-detail">Schedule and oversee daily operations of team members</div>
+          <div class="timeline-detail">Ensure safety compliance and guidelines</div>
+          <div class="timeline-detail">Report operational metrics and goals to management</div>
+        </div>
+      </div>
+
+      <!-- Career Break -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">July 2022 — August 2025</div>
+        <div class="timeline-company">Professional Development</div>
+        <div class="timeline-role">Career Break</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Completed Google Cybersecurity Professional certifications</div>
+          <div class="timeline-detail">Strong focus on utilizing AI in test automation, methodologies, and frameworks</div>
+        </div>
+      </div>
+
+      <!-- DCI Marketing -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">March 2021 — June 2022</div>
+        <div class="timeline-company">DCI Marketing</div>
+        <div class="timeline-role">Quality Assurance Manager</div>
+        <div class="timeline-location">Milwaukee, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Built, cultivated, and developed digital quality team members while encouraging professional career growth</div>
+          <div class="timeline-detail">Led transformation from Waterfall to Agile methodology across teams</div>
+          <div class="timeline-detail">Reduced defects by 40% through modern quality standards implementation</div>
+          <div class="timeline-detail">Reduced regression testing by 35% via strategic automation implementation</div>
+          <div class="timeline-detail">Identified, built, and reported quality metrics with evidence-based operating strategies</div>
+          <div class="timeline-detail">Managed client priorities, timelines, and deliverables while leading quality teams</div>
+        </div>
+      </div>
+
+      <!-- Northwestern Mutual -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">April 2020 — October 2020</div>
+        <div class="timeline-company">Northwestern Mutual</div>
+        <div class="timeline-role">Principal Engineer</div>
+        <div class="timeline-location">Milwaukee, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Led creation of automated test frameworks for Investment and Annuity solutions</div>
+          <div class="timeline-detail">Designed and implemented automated test endpoints for AWS cloud migration data integrity</div>
+          <div class="timeline-detail">Key contributor to internal automation framework using modern CI/CD practices</div>
+          <div class="timeline-detail">Deployed test automation in CI/CD pipeline using GitLab with comprehensive reporting</div>
+        </div>
+      </div>
+
+      <!-- symplr -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">August 2018 — March 2020</div>
+        <div class="timeline-company">symplr</div>
+        <div class="timeline-role">Senior Quality Engineer</div>
+        <div class="timeline-location">Hartford, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Created comprehensive manual and automated test plans for Healthcare Workforce Management</div>
+          <div class="timeline-detail">Led teams in automation framework for Time & Attendance and Scheduling solutions</div>
+          <div class="timeline-detail">Mentored local and offshore teams on healthcare domain and QA best practices</div>
+          <div class="timeline-detail">Tested complex healthcare Pay Policies: Shift Differential, Weekend Incentive, Overtime</div>
+          <div class="timeline-detail">Utilized BDD concepts for key pay policies, configurations, and integration points</div>
+        </div>
+      </div>
+
+      <!-- GE Healthcare -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">February 2014 — July 2018</div>
+        <div class="timeline-company">GE Healthcare</div>
+        <div class="timeline-role">Software Engineer</div>
+        <div class="timeline-location">Wauwatosa, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Implemented RESTful API Web Services in C# with Entity Framework and complex SQL stored procedures</div>
+          <div class="timeline-detail">Developed Angular and Ionic applications with TypeScript and modern web libraries</div>
+          <div class="timeline-detail">Revamped 2,500+ SQL Stored Procedures for performance and compliance</div>
+          <div class="timeline-detail">Engineered enhancements to WPF applications, ASP.NET web forms, and .NET windows applications</div>
+        </div>
+      </div>
+
+      <!-- API Healthcare -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dates">March 2003 — January 2014</div>
+        <div class="timeline-company">API Healthcare</div>
+        <div class="timeline-role">Client Services Manager</div>
+        <div class="timeline-location">Hartford, WI</div>
+        <div class="timeline-details">
+          <div class="timeline-detail">Managed delivery of Healthcare Workforce Management services across client base</div>
+          <div class="timeline-detail">Oversaw team of 20+ engineers and testers in healthcare technology environment</div>
+          <div class="timeline-detail">Implemented Time & Attendance, Staff Scheduling, and HR Payroll solutions</div>
+          <div class="timeline-detail">Provided operational data to executive team: productivity, utilization, and performance metrics</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="acquisition-note reveal">
+      Note — symplr, GE Healthcare, and API Healthcare represent the same company through 3 acquisitions during a 17-year tenure. Additional positions were held with API Healthcare.
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Industry Expertise</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">QA Leadership</span>
+          <span class="skill-tag">Healthcare Tech</span>
+          <span class="skill-tag">Workforce Management</span>
+          <span class="skill-tag">Regulatory Compliance</span>
+          <span class="skill-tag">Automation Strategy</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Test Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Selenium</span>
+          <span class="skill-tag">Cypress</span>
+          <span class="skill-tag">Appium</span>
+          <span class="skill-tag">BrowserStack</span>
+          <span class="skill-tag">Cucumber</span>
+          <span class="skill-tag">SpecFlow</span>
+          <span class="skill-tag">BDD / Gherkin</span>
+          <span class="skill-tag">Page Object Model</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Languages & Scripting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">PowerShell</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Web & DevOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">.NET Framework</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">CI/CD Pipelines</span>
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">Angular</span>
+          <span class="skill-tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Healthcare Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HL7 Interface</span>
+          <span class="skill-tag">HR Payroll</span>
+          <span class="skill-tag">Time & Attendance</span>
+          <span class="skill-tag">Staff Scheduling</span>
+          <span class="skill-tag">Badge Integration</span>
+          <span class="skill-tag">Mobile Healthcare</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Databases & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MS SQL Server</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Cosmos DB</span>
+          <span class="skill-tag">DynamoDB</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="certs-row">
+      <div class="cert-card reveal">
+        <div class="cert-icon">G</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Cybersecurity Professional</div>
+          <div class="cert-year">2025</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">A+</div>
+        <div class="cert-info">
+          <div class="cert-name">CompTIA A+</div>
+          <div class="cert-year">2000</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">N+</div>
+        <div class="cert-info">
+          <div class="cert-name">CompTIA Network+</div>
+          <div class="cert-year">2000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-name">DALE LEMKE</div>
+  <div class="footer-tagline">Quality Engineering · Healthcare Technology · Automation</div>
+  <div class="footer-links">
+    <a href="mailto:dlemke@live.com">Email</a>
+    <a href="tel:+12628380437">Phone</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('scrollProgress').style.width = progress + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
